@@ -260,6 +260,8 @@
     if (auto && !(main([[cur]]))) { const m = main(onScreen()); if (m) { show(m[0]); auto = true; } }
     draw();
   }, 400);
+  // Hotstar hides its buttons after 3 s, too soon to look and choose from a sofa: hold them for 8 s after each key
+  setInterval(() => { const v = video(); if (v && controlsAt && Date.now() - controlsAt < 5500) wake(v); }, 1000);
   setInterval(() => { if (controlsAt && video()) { if (!inControls() && !dialog()) controlsAt = 0; draw(); } }, 80);   // the ring leaves with the buttons
   addEventListener('popstate', () => { for (const t of [50, 150, 300]) setTimeout(() => { sync(); draw(); }, t); });
 })();

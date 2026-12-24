@@ -6,6 +6,8 @@ import android.app.Activity;
 import android.media.audiofx.DynamicsProcessing;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.InputDevice;
+import android.view.KeyCharacterMap;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.WindowManager;
@@ -227,6 +229,18 @@ public final class MainActivity extends Activity {
         root.removeView(web);
         web.destroy();
         web = null;
+    }
+
+    /**
+     * Many TV remotes also register as a joystick. Once a page uses the Gamepad API, as Hotstar's player does, Chromium
+     * keeps a joystick's arrows for that and the page gets no key. So arrows are passed on as a plain keyboard's.
+     */
+    @Override public boolean dispatchKeyEvent(KeyEvent e) {
+        int k = e.getKeyCode();
+        if (k >= KeyEvent.KEYCODE_DPAD_UP && k <= KeyEvent.KEYCODE_DPAD_RIGHT)
+            e = new KeyEvent(e.getDownTime(), e.getEventTime(), e.getAction(), k, e.getRepeatCount(), e.getMetaState(),
+                KeyCharacterMap.VIRTUAL_KEYBOARD, 0, e.getFlags(), InputDevice.SOURCE_KEYBOARD);
+        return super.dispatchKeyEvent(e);
     }
 
     /** Back: full screen, then a pop-up, then the page before, then out. */
