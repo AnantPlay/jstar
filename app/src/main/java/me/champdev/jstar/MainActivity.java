@@ -89,11 +89,11 @@ public final class MainActivity extends Activity {
         if (!on) { ((DynamicsProcessing) boost).release(); boost = null; return; }
         try {
             DynamicsProcessing.Config c = new DynamicsProcessing.Config.Builder(DynamicsProcessing.VARIANT_FAVOR_FREQUENCY_RESOLUTION,
-                2, false, 0, true, 3, false, 0, true).setPreferredFrameDuration(10).build();
-            float[][] bands = {{200, 1}, {5000, 10}, {20000, 5}};   // up to this Hz, dB added after evening out
-            for (int i = 0; i < bands.length; i++)
-                c.setMbcBandAllChannelsTo(i, new DynamicsProcessing.MbcBand(true, bands[i][0], 5, 200, 3, -32, 6, -90, 1, 0, bands[i][1]));
-            c.setLimiterAllChannelsTo(new DynamicsProcessing.Limiter(true, true, 0, 1, 60, 10, -2, 0));
+                2, true, 4, false, 0, false, 0, true).build();
+            float[][] bands = {{300, 0}, {1000, 1}, {4000, 3}, {20000, 1}};   // up to this Hz, dB
+            for (int i = 0; i < bands.length; i++) c.setPreEqBandAllChannelsTo(i, new DynamicsProcessing.EqBand(true, bands[i][0], bands[i][1]));
+            // The limiter does the evening out: only it treats left and right as one. Quiet talk gains 8 dB, the loudest parts lose 4
+            c.setLimiterAllChannelsTo(new DynamicsProcessing.Limiter(true, true, 0, 5, 250, 2, -24, 8));
             DynamicsProcessing d = new DynamicsProcessing(0, 0, c);
             d.setEnabled(true);
             boost = d;

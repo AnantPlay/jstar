@@ -29,6 +29,8 @@ What JStar does about it:
 | Animations and large pictures | Nearly no animation, smaller pictures |
 | Apps stay in memory after you leave | JStar closes completely |
 
+**Dolby can break playback too.** On the same TCL TV, a film with Dolby 5.1 in the official app stopped to buffer about every second. The log showed the sound failing, not the network: the TV's Dolby output kept refusing data (`AudioTrack write failed: -6`) and the app rebuilt it each time. The same film played fine with normal audio. JStar only gets stereo sound, so it never uses that path.
+
 **What we don't know yet:** low memory is our best explanation for the Sony crash, but we have no crash log from it, and JStar has not run on it yet. The numbers are from one 2.4 GB TCL TV with Android 14 and a few readings, so expect others on yours.
 
 ## What it does
