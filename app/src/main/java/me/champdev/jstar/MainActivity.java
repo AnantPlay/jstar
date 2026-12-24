@@ -162,7 +162,7 @@ public final class MainActivity extends Activity {
         if (player) root.postDelayed(() -> { if (web == mine) getApplication().onTrimMemory(TRIM_MEMORY_RUNNING_CRITICAL); }, 12000);
     }
 
-    /** Names itself desktop Chrome everywhere a site can look: the user agent, the client hints and the app-name header. */
+    /** Names itself desktop Chrome in the user agent and client hints. WebView still sends the app's name as X-Requested-With. */
     static void chrome(WebSettings s) {
         java.util.regex.Matcher m = java.util.regex.Pattern.compile("Chrome/((\\d+)[.\\d]*)").matcher(s.getUserAgentString());
         if (!m.find()) return;
@@ -172,8 +172,6 @@ public final class MainActivity extends Activity {
             WebSettingsCompat.setUserAgentMetadata(s, new UserAgentMetadata.Builder()
                 .setBrandVersionList(Arrays.asList(brand("Google Chrome", major, full), brand("Chromium", major, full), brand("Not_A Brand", "24", "24.0.0.0")))
                 .setFullVersion(full).setPlatform("Linux").setPlatformVersion("").setArchitecture("x86").setBitness(64).setModel("").setMobile(false).build());
-        if (WebViewFeature.isFeatureSupported(WebViewFeature.REQUESTED_WITH_HEADER_ALLOW_LIST))
-            WebSettingsCompat.setRequestedWithHeaderOriginAllowList(s, Collections.emptySet());
     }
 
     static UserAgentMetadata.BrandVersion brand(String name, String major, String full) {
