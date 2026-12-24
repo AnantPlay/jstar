@@ -121,7 +121,15 @@
     return hits[0] && hits[0][0];
   }
 
-  const main = l => l.find(([e]) => /^(watch|play|resume|continue|subscribe)/i.test((e.innerText || '').trim()));
+  // "Who is watching?": the ring starts on the profile chosen last, and at launch it is chosen again without asking
+  const PROFILE = '[data-testid=profile-wrapper-id] [role=button]', who = e => e.innerText.trim(), LAST = '__lastProfile';
+  const profile = l => { const p = l.filter(([e]) => e.matches(PROFILE)); return p.find(([e]) => who(e) === localStorage[LAST]) || p[0]; };
+  addEventListener('click', e => { const p = e.target.closest && e.target.closest(PROFILE); if (p) localStorage[LAST] = who(p); }, true);
+  function repick() {      // a key pressed since launch means the user came here to switch
+    const p = !sessionStorage.__key && localStorage[LAST] && [...document.querySelectorAll(PROFILE)].find(e => who(e) === localStorage[LAST]);
+    if (p) { sessionStorage.__key = 1; press(p); }
+  }
+  const main = l => profile(l) || l.find(([e]) => /^(watch|play|resume|continue|subscribe)/i.test((e.innerText || '').trim()));
   const onScreen = () => targets().filter(([e, r]) => !side(e) && r.bottom > 0 && r.top < innerHeight && r.left >= 0 && r.left < innerWidth);
   function first() {
     const list = onScreen();
@@ -210,7 +218,7 @@
   }
 
   addEventListener('keydown', e => {
-    sync(); auto = false;
+    sync(); auto = false; sessionStorage.__key = 1;
     const v = video(), dir = DIRS[e.key], done = () => { e.preventDefault(); e.stopImmediatePropagation(); };
     if (v && !dialog() && (!inControls() || e.key.startsWith('Media'))) { if (player(e.key, v)) done(); return; }
     if (v) { controlsAt = Date.now(); wake(v); }
@@ -247,7 +255,7 @@
   setInterval(() => {
     const a = document.activeElement;
     if (typing(a) && cur !== a && box(a).width) { cur = lastMain = a; row = null; }
-    sync();
+    sync(); repick();
     if (!wait && (!cur || !cur.isConnected || !box(cur).width) && !(video() && !dlg) && document.body) recover(true);
     if (auto && !(main([[cur]]))) { const m = main(onScreen()); if (m) { show(m[0]); auto = true; } }
     draw();
