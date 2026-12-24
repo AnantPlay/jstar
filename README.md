@@ -65,9 +65,17 @@ You have a strong TV and want Dolby 5.1, Atmos or 4K. JStar gets stereo sound, a
 
 You need Android TV 5.0 or newer. JStar uses the TV's own WebView, so update **Android System WebView** in the Play Store first.
 
-1. Download the APK from [Releases](https://github.com/champdev-me/jstar/releases). None there yet? [Build it](CONTRIBUTING.md#build)
-2. On the TV, turn on USB or network debugging in Developer options
-3. Run `adb connect <tv-ip>:5555`, then `adb install <the APK>`
+**On the TV, with the Downloader app**
+
+1. Install **Downloader** by AFTVnews from the Play Store and allow it to install unknown apps
+2. Enter this address, which always gives the newest version:
+
+   ```
+   https://github.com/champdev-me/jstar/releases/latest/download/JStar.apk
+   ```
+3. Choose Install
+
+**From a computer:** turn on network debugging on the TV, run `adb connect <tv-ip>:5555`, then `adb install JStar.apk`. You can also [build it yourself](CONTRIBUTING.md#build).
 
 The [user guide](docs/GUIDE.md) covers the remote, login and common problems.
 

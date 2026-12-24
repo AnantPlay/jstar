@@ -2,7 +2,7 @@
 # Usage: ./release.sh [--check]   publishes the version in app/build.gradle, signed with the local key. --check stops before publishing
 set -e; cd ${0:A:h}
 die() { echo "$1"; exit 1; }
-V=$(sed -n "s/.*versionName '\([^']*\)'.*/\1/p" app/build.gradle); T=v$V; OUT=app/build/JStar-$V.apk
+V=$(sed -n "s/.*versionName '\([^']*\)'.*/\1/p" app/build.gradle); T=v$V; OUT=app/build/JStar.apk   # no version in the name: releases/latest/download/JStar.apk must keep working
 [[ -n $V ]] || die "No versionName in app/build.gradle"
 [[ -f jstar-release.jks && -f jstar-release.pass ]] || die "jstar-release.jks and jstar-release.pass must be in this folder"
 [[ -z $(git status --porcelain) ]] || die "Commit your changes first"
