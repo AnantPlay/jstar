@@ -21,6 +21,10 @@
 | Up, Down | Shows the player's buttons, such as quality and language |
 | Back | Hides the buttons, then leaves the player |
 
+## Profiles
+
+JStar picks your last profile at launch. To switch, open Hotstar's profile screen yourself: it waits for you, and the one you choose is remembered.
+
 ## Sound
 
 Dialogue boost is always on while the player is open: quiet parts get louder, loud parts softer, and voices are lifted. It stops when you leave the player. It needs Android 9 or newer and uses one preset.

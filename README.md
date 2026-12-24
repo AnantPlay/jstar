@@ -10,9 +10,20 @@ JStar shows Hotstar's own website in a WebView and makes it work with a TV remot
 
 ## Why
 
-Many Android TVs have only 2 GB of memory, and Android itself takes most of it. The TV this began with, a 2 GB Sony, has 400 to 500 MB free. The official Hotstar app closes there when a film starts.
+The official app struggles on small TVs. This is what we ran into, and what JStar does about it.
 
-We measured the official app on a second TV. Starting an episode took **about 520 MB** on top of the launcher, which is more than that Sony has left. JStar took **330 to 415 MB** for the same episode.
+| Pain point in the official app | In JStar |
+|---|---|
+| **Closes when a film starts** on a 2 GB Sony with 400 to 500 MB free | Needs less memory: 330 to 414 MB against 512 to 529 MB |
+| **Talking is too quiet**, music and action too loud | Dialogue boost, always on |
+| **Dolby 5.1 stopped about every second** on our TCL | Uses stereo sound, so it never touches the TV's Dolby output |
+| **Trailers play by themselves** while you browse | Nothing plays until you open a title |
+| **"Who is watching?"** again and again | Picks your last profile for you |
+| **Stays in memory** after you leave | Closes completely |
+
+Others report the same kind of trouble: [quiet voices under loud music](https://dreamdth.com/community/threads/voice-dialouge-audio-problem-in-ott-apps.125908) in Hotstar and other apps, [5.1 sound missing on some TVs](https://techenclave.com/t/257863), and [ads, long loading and buffering](https://www.m9.news/what-to-watch-on-ott/jiohotstar-complaints-poor-service-ads-buffering/amp/).
+
+### Memory, measured
 
 | Whole TV, same free episode | Used memory | Added by the app | Video and graphics buffers |
 |---|---|---|---|
@@ -20,28 +31,35 @@ We measured the official app on a second TV. Starting an episode took **about 52
 | **JStar playing** | 2240 to 2324 MB | **330 to 414 MB** | 260 MB |
 | Official app playing | 2422 to 2439 MB | **512 to 529 MB** | 491 MB |
 
-What JStar does about it:
+One 2.4 GB TCL TV with Android 14 and a few readings, so expect other numbers on yours.
 
-| Problem | JStar |
-|---|---|
-| Trailers play while you browse | Nothing plays until you open a title |
-| Browsing leaves 100 MB or more behind, and the film would play on top of it | The film gets a new process with only the player in it |
-| Animations and large pictures | Nearly no animation, smaller pictures |
-| Apps stay in memory after you leave | JStar closes completely |
+### What we don't know yet
 
-**Dolby can break playback too.** On the same TCL TV, a film with Dolby 5.1 in the official app stopped to buffer about every second. The log showed the sound failing, not the network: the TV's Dolby output kept refusing data (`AudioTrack write failed: -6`) and the app rebuilt it each time. The same film played fine with normal audio. JStar only gets stereo sound, so it never uses that path.
+- **The Sony crash:** low memory is our best explanation. We have no crash log, and JStar has not run on that TV yet.
+- **The Dolby stops:** the log shows the TV's sound output refusing data (`AudioTrack write failed: -6`), not a slow network. Normal audio was fine, and restarting the TV cleared it. We don't know the cause. An early test build of JStar's dialogue boost had run on that TV before, and we have not ruled it out.
 
-**What we don't know yet:** low memory is our best explanation for the Sony crash, but we have no crash log from it, and JStar has not run on it yet. The numbers are from one 2.4 GB TCL TV with Android 14 and a few readings, so expect others on yours.
+### When the official app is the better choice
 
-## What it does
+You have a strong TV and want Dolby 5.1, Atmos or 4K. JStar gets stereo sound, and 1080p is the most we have seen in it.
 
+## Features
+
+**Watching**
 - **Clean player:** the film opens in a new process, with the browsing pages gone from memory
-- **Works with a remote:** rows, pop-ups, side menu and player, no mouse pointer
-- **Quiet:** no trailers playing in the background, few animations, smaller pictures
-- **Fewer ads:** known ad and tracker hosts are blocked. Ads built into the stream still play
-- **Clearer voices:** dialogue boost is always on in the player (Android 9 and newer)
+- **Dialogue boost:** quiet parts about 9 dB louder, loud parts about 5 dB, voices lifted up to 3.5 dB more (Android 9 and newer)
+- **Quality, audio language and subtitles** all work from the remote
 - **Skip buttons** are pressed for you
-- **Closes when you leave:** nothing stays in memory
+- **Picks up again:** if the TV ends the page for lack of memory, JStar reopens the film where it was
+
+**Browsing**
+- **Made for a remote:** rows, pop-ups, side menu, profiles and player, no mouse pointer
+- **Remembers your profile** and chooses it at launch
+- **Quiet and quick:** no trailers in the background, few animations, smaller pictures
+- **Fewer ads:** known ad and tracker hosts are blocked. Ads built into the stream still play
+
+**Small**
+- About 230 KB, Android 5.0 and newer
+- No account of its own, no server, nothing collected
 
 ## Install
 
@@ -59,7 +77,8 @@ The [user guide](docs/GUIDE.md) covers the remote, login and common problems.
 |---|---|
 | Free episodes and live cricket, without login | Work (Android 14) |
 | Login and paid titles | Work (Android 14) |
-| Dialogue boost | Runs on the test TV. How much it helps depends on the TV's speakers |
+| Dialogue boost | Works (Android 14), tuned by ear on one TV |
+| Quality, audio and subtitle pickers, profiles | Work (Android 14) |
 | Skip buttons | Not tested yet |
 | Android 5 to 13 | Should install, not tested. Hotstar's site may refuse an old WebView |
 
