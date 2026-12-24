@@ -21,6 +21,12 @@
 | Up, Down | Shows the player's buttons, such as quality and language |
 | Back | Hides the buttons, then leaves the player |
 
+## Sound
+
+Dialogue boost is always on while the player is open: quiet parts get louder, loud parts softer, and voices are lifted. It stops when you leave the player. It needs Android 9 or newer and uses one preset.
+
+JStar gets Hotstar's stereo sound, not Dolby, because the TV's WebView cannot decode Dolby.
+
 ## Login
 
 1. Press Back to open the side menu

@@ -37,6 +37,7 @@ What JStar does about it:
 - **Works with a remote:** rows, pop-ups, side menu and player, no mouse pointer
 - **Quiet:** no trailers playing in the background, few animations, smaller pictures
 - **Fewer ads:** known ad and tracker hosts are blocked. Ads built into the stream still play
+- **Clearer voices:** dialogue boost is always on in the player (Android 9 and newer)
 - **Skip buttons** are pressed for you
 - **Closes when you leave:** nothing stays in memory
 
@@ -55,7 +56,8 @@ The [user guide](docs/GUIDE.md) covers the remote, login and common problems.
 | | |
 |---|---|
 | Free episodes and live cricket, without login | Work (Android 14) |
-| Login and paid titles | Not tested yet |
+| Login and paid titles | Work (Android 14) |
+| Dialogue boost | Runs on the test TV. How much it helps depends on the TV's speakers |
 | Skip buttons | Not tested yet |
 | Android 5 to 13 | Should install, not tested. Hotstar's site may refuse an old WebView |
 

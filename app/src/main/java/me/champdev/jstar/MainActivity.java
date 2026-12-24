@@ -3,6 +3,7 @@ package me.champdev.jstar;
 import static android.os.Build.VERSION.SDK_INT;
 
 import android.app.Activity;
+import android.media.audiofx.DynamicsProcessing;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.KeyEvent;
@@ -37,6 +38,7 @@ public final class MainActivity extends Activity {
     long diedAt;
     boolean player;              // the open page is the player, alone in its own process
     String last = HOME, from = HOME, next;
+    Object boost;                // DynamicsProcessing; plain Object because Android 5 to 8 do not have the class
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -77,8 +79,30 @@ public final class MainActivity extends Activity {
         if (url != null && !isFinishing()) open(url);
     }
 
+    /**
+     * Dialogue boost while the player is open: evens out quiet and loud parts and lifts the range voices are in.
+     * Not done in the page: Chromium does not correct for Web Audio's delay, voices came 0.4 s late on a TCL TV.
+     * ponytail: works on the TV's whole sound output and has one preset; WebView does not tell its own audio session
+     */
+    void boost(boolean on) {
+        if (SDK_INT < 28 || on == (boost != null)) return;
+        if (!on) { ((DynamicsProcessing) boost).release(); boost = null; return; }
+        try {
+            DynamicsProcessing.Config c = new DynamicsProcessing.Config.Builder(DynamicsProcessing.VARIANT_FAVOR_FREQUENCY_RESOLUTION,
+                2, false, 0, true, 3, false, 0, true).setPreferredFrameDuration(10).build();
+            float[][] bands = {{200, 1}, {5000, 10}, {20000, 5}};   // up to this Hz, dB added after evening out
+            for (int i = 0; i < bands.length; i++)
+                c.setMbcBandAllChannelsTo(i, new DynamicsProcessing.MbcBand(true, bands[i][0], 5, 200, 3, -32, 6, -90, 1, 0, bands[i][1]));
+            c.setLimiterAllChannelsTo(new DynamicsProcessing.Limiter(true, true, 0, 1, 60, 10, -2, 0));
+            DynamicsProcessing d = new DynamicsProcessing(0, 0, c);
+            d.setEnabled(true);
+            boost = d;
+        } catch (RuntimeException e) { android.util.Log.w("JStar", "No dialogue boost on this TV", e); }
+    }
+
     void open(String url) {
         player = watch(url);
+        boost(player);
         // The film has a layer of its own; the page over it is only buttons and can do with 16-bit color (7 MB less)
         getWindow().setFormat(player ? android.graphics.PixelFormat.RGB_565 : android.graphics.PixelFormat.OPAQUE);
         last = url;
@@ -196,6 +220,7 @@ public final class MainActivity extends Activity {
     }
 
     void close() {
+        boost(false);
         leaveFull();
         if (web == null) return;
         root.removeView(web);
@@ -218,6 +243,7 @@ public final class MainActivity extends Activity {
     /** Leaving the app closes it: no player or page stays in the TV's memory. Login cookies are saved first. */
     @Override protected void onStop() {
         super.onStop();
+        boost(false);
         CookieManager.getInstance().flush();
         if (!isChangingConfigurations()) finishAndRemoveTask();
     }

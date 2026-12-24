@@ -17,9 +17,13 @@
   const side = e => !!e.closest('[data-testid=sideNav],aside');
   const typing = e => !!e && (e.tagName === 'TEXTAREA' || (e.tagName === 'INPUT' && !/^(checkbox|radio|button|submit)$/.test(e.type)));
   const video = () => /\/watch\/?$/.test(location.pathname) && [...document.querySelectorAll('video')].sort((a, b) => b.videoWidth * b.clientWidth - a.videoWidth * a.clientWidth)[0];
-  const inControls = () => Date.now() - controlsAt < 6000;
+  const seen = e => e.isConnected && box(e).width > 0 && e.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+  // The remote drives the player's buttons only while they are on screen; the first 700 ms are for them to appear
+  const inControls = () => controlsAt > 0 && (Date.now() - controlsAt < 700 || !!(cur && seen(cur)));
   // A title opened from a row is drawn over the page (modalOverlay) without saying it is a dialog
-  const dialog = () => [...document.querySelectorAll('[role=dialog],[aria-modal=true],[data-testid=modalOverlay]')]
+  // An open Quality or Audio list sits inside its own button, so it counts as a pop-up too
+  const menu = () => [...document.querySelectorAll('[data-testid=player-menu]')].find(m => m.querySelector('button'));
+  const dialog = () => [...document.querySelectorAll('[role=dialog],[aria-modal=true],[data-testid=modalOverlay]'), menu()].filter(Boolean)
     .filter(d => box(d).width > 100 && d.checkVisibility({ opacityProperty: true, visibilityProperty: true })).pop() || null;
 
   // ---- Carousels (Swiper, some with recycled slots) ----
@@ -67,10 +71,11 @@
 
   function targets() {
     const all = [...(dialog() || document).querySelectorAll(SEL)].filter(e => { const r = box(e); return r.width * r.height < innerWidth * innerHeight * 0.8; });
-    const set = new Set(all), out = [];
+    const set = new Set(all), out = [], open = menu(), under = open && dialog() === open ? box(open).bottom - 8 : -Infinity;   // a list's own heading is no choice
     for (const e of all) {
       const r = box(e);
-      if (r.width < 16 || r.height < 16 || e.disabled) continue;
+      if (r.width < 16 || r.height < 16 || e.disabled || r.top < under) continue;
+      if (e.querySelector('[aria-label="Current position"]') || e.getAttribute('aria-label') === 'Current position') continue;   // seek bar: OK would jump to its middle
       if (e.querySelector('[data-testid=tray-header-composite-wrapper]')) continue;   // a row's heading: an extra press on every row
       let p = e.parentElement;
       while (p && !set.has(p)) p = p.parentElement;
@@ -177,6 +182,7 @@
   function press(e) {
     const r = box(e), x = r.left + r.width / 2, y = r.top + r.height / 2, hit = document.elementFromPoint(x, y);
     (hit && e.contains(hit) ? hit : e).dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window, clientX: x, clientY: y }));
+    for (const t of [60, 200, 500]) setTimeout(() => { sync(); draw(); }, t);   // a list or pop-up it opened gets the ring at once
   }
 
   function wake(v) {   // the player shows its buttons when a mouse moves
@@ -194,7 +200,11 @@
     else if (key === 'ArrowRight' || key === 'MediaFastForward') jump(10);
     else if (key === 'ArrowUp' || key === 'ArrowDown') {
       wake(v); controlsAt = Date.now(); cur = null;
-      setTimeout(() => { const l = targets(); const b = key === 'ArrowUp' ? l[0] : l[l.length - 1]; if (b) show(b[0]); }, 300);
+      setTimeout(() => {         // Up: the top bar with Quality and Audio. Down: the bottom row
+        const l = targets().sort((a, b) => a[1].top - b[1].top), edge = key === 'ArrowUp' ? l[0] : l[l.length - 1];
+        const line = l.filter(([, r]) => edge && Math.abs(r.top + r.height / 2 - edge[1].top - edge[1].height / 2) < 30).sort((a, b) => a[1].left - b[1].left);
+        if (line[0]) show(line[0][0]);
+      }, 300);
     } else return false;
     return true;
   }
@@ -218,6 +228,7 @@
   window.__fpBack = () => {
     auto = false;
     const d = dialog();
+    if (d && d === menu()) { d.click(); controlsAt = Date.now(); return true; }
     if (d) {
       const x = [...d.querySelectorAll('button,[role=button]')].find(b => /close|not now|cancel|later/i.test((b.getAttribute('aria-label') || '') + b.innerText));
       if (x) x.click();             // a title over the page has none: going back closes it
@@ -241,5 +252,6 @@
     if (auto && !(main([[cur]]))) { const m = main(onScreen()); if (m) { show(m[0]); auto = true; } }
     draw();
   }, 400);
+  setInterval(() => { if (controlsAt && video()) { if (!inControls() && !dialog()) controlsAt = 0; draw(); } }, 80);   // the ring leaves with the buttons
   addEventListener('popstate', () => { for (const t of [50, 150, 300]) setTimeout(() => { sync(); draw(); }, t); });
 })();
