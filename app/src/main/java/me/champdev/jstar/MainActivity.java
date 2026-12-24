@@ -157,7 +157,7 @@ public final class MainActivity extends Activity {
         root.addView(web, new FrameLayout.LayoutParams(-1, -1));
         web.requestFocus();
         web.loadUrl(url);
-        // Once the movie runs, have Chromium drop what only loading it needed (about 10 MB on the TCL)
+        // Once the movie runs, have Chromium drop what only loading it needed (about 10 MB)
         WebView mine = web;
         if (player) root.postDelayed(() -> { if (web == mine) getApplication().onTrimMemory(TRIM_MEMORY_RUNNING_CRITICAL); }, 12000);
     }

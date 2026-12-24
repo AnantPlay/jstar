@@ -1,6 +1,6 @@
 #!/bin/zsh
 # Usage: snap.sh <adb-serial> <label> [package]   saves meminfo + screenshot, prints totals
-E=$1; L=$2; P=${3:-com.hotstartv.lite}; O=${0:A:h}
+E=$1; L=$2; P=${3:-me.champdev.jstar}; O=${0:A:h}
 adb -s $E shell dumpsys meminfo </dev/null > $O/$L-system.txt
 adb -s $E shell dumpsys meminfo $P </dev/null > $O/$L-app.txt
 adb -s $E exec-out screencap -p </dev/null > $O/$L.png

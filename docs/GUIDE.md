@@ -1,0 +1,44 @@
+# User guide
+
+## Remote
+
+**Browsing**
+
+| Button | Does |
+|---|---|
+| Arrows | Move |
+| OK | Open |
+| Left from the first card | Opens the side menu |
+| Back | Closes a pop-up, then opens the side menu, then goes back or leaves |
+| Home | Closes JStar completely |
+
+**Watching**
+
+| Button | Does |
+|---|---|
+| OK or Play/Pause | Play or pause |
+| Left, Right, Rewind, Fast forward | 10 seconds back or forward |
+| Up, Down | Shows the player's buttons, such as quality and language |
+| Back | Hides the buttons, then leaves the player |
+
+## Login
+
+1. Press Back to open the side menu
+2. Go down to **My Space** and press OK
+3. Log in on Hotstar's page with the TV keyboard
+
+The login stays after an update. Uninstalling removes it.
+
+## Problems
+
+**Blank page or "browser not supported".** Update Android System WebView in the Play Store and restart the TV.
+
+**Live video takes long to start.** About 10 seconds was normal on the test TV.
+
+**Low picture quality.** The TV's DRM level and Hotstar decide the quality for a browser. JStar cannot raise it.
+
+**A film stops and the page loads again.** The TV ran out of memory and ended the page. JStar reopens it. Close other apps and try again.
+
+**The highlight is lost or stuck.** Press an arrow, then Back. If it happens again, open an issue with the steps.
+
+**"App not installed" when updating.** The new APK was signed with a different key. Uninstall the old one first, then log in again.

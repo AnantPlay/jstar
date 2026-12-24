@@ -1,6 +1,7 @@
-// Usage: node keys.mjs KEY KEY ...   sends real remote keys over adb and prints where the ring lands
+// Usage: TV=<adb-serial> node keys.mjs KEY KEY ...   sends real remote keys over adb and prints where the ring lands
 import { execFileSync } from 'node:child_process';
-const D = process.env.TV || '192.168.0.218:5555';
+const D = process.env.TV;
+if (!D) { console.error('Set TV=<adb-serial>'); process.exit(1); }
 const p = (await (await fetch('http://localhost:9333/json')).json()).find(p => p.type === 'page');
 const ws = new WebSocket(p.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
 let id = 0; const w = new Map(); ws.onmessage = e => { const m = JSON.parse(e.data); w.get(m.id)?.(m.result?.result?.value); };

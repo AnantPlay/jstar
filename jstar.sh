@@ -1,9 +1,9 @@
 #!/bin/zsh
-# Free RAM on the TV, launch JioHotstar, then record memory until it dies.
-# Usage: ./jstar.sh [ip:port]          free, launch, watch (10 min max)
-#        ./jstar.sh [ip:port] --check  read-only snapshot
-TV=192.168.0.208:5555
-[[ $1 == *:* ]] && { TV=$1; shift; }
+# Free RAM on the TV, launch the official JioHotstar app, then record memory until it dies.
+# Usage: ./jstar.sh <ip:port>          free, launch, watch (10 min max)
+#        ./jstar.sh <ip:port> --check  read-only snapshot
+[[ $1 == *:* ]] || { echo "Usage: $0 <ip:port> [--check]"; exit 1; }
+TV=$1; shift
 PKG=in.startv.hotstar
 OUT=${0:A:h}/logs/$(date +%Y%m%d-%H%M%S); mkdir -p $OUT
 sh_() { adb -s $TV shell "$@" </dev/null; }
