@@ -46,6 +46,7 @@ public final class MainActivity extends Activity {
         root = new FrameLayout(this);
         setContentView(root);
         open(HOME);
+        root.postDelayed(() -> Updater.check(this), 3000);   // after the home page's own rush
     }
 
     static boolean hotstar(Uri u) {

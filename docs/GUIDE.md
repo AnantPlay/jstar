@@ -39,6 +39,10 @@ JStar gets Hotstar's stereo sound, not Dolby, because the TV's WebView cannot de
 
 The login stays after an update. Uninstalling removes it.
 
+## Updates
+
+When a newer version is out, JStar says so at launch. **Download and install** opens Android's install screen, where you confirm. The first time, Android asks you to allow JStar to install apps. **Later** hides the message for a day. Version 1.2 and older do not check, so install the next one by hand.
+
 ## Problems
 
 **Blank page or "browser not supported".** Update Android System WebView in the Play Store and restart the TV.

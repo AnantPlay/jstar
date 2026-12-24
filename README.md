@@ -59,7 +59,8 @@ You have a strong TV and want Dolby 5.1, Atmos or 4K. JStar gets stereo sound, a
 
 **Small**
 - About 230 KB, Android 5.0 and newer
-- No account of its own, no server, nothing collected
+- **Tells you about updates** and installs them after you confirm
+- No account of its own, no server, nothing collected. At launch it asks GitHub for the newest version
 
 ## Install
 
