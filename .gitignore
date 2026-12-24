@@ -1,0 +1,16 @@
+# Signing key: never in git
+*.jks
+*.keystore
+*.pass
+build/
+.gradle/
+local.properties
+*.apk
+.DS_Store
+# Third-party app, kept locally for comparison
+/lite/
+/logs/
+# Measurements and TV screenshots; only the tools are kept
+/profile/*
+!/profile/*.mjs
+!/profile/*.sh

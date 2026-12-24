@@ -1,0 +1,17 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'me.champdev.jstar'
+    compileSdk 35
+    defaultConfig { applicationId 'me.champdev.jstar'; minSdk 21; targetSdk 35; versionCode 4; versionName '1.2' }
+    // Key and password live beside this folder, never inside it. Lose them and updates need an uninstall
+    def key = file('../jstar-release.jks'), pass = file('../jstar-release.pass')
+    signingConfigs { release { storeFile key; storePassword pass.text.trim(); keyAlias 'jstar'; keyPassword pass.text.trim() } }
+    buildTypes {
+        release { signingConfig signingConfigs.release; minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt') }
+        // Same key, so either one installs over the other and the login stays; this one can be inspected
+        debug { signingConfig signingConfigs.release; minifyEnabled true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt') }
+    }
+    lint { checkReleaseBuilds false }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { implementation 'androidx.webkit:webkit:1.12.1' }
