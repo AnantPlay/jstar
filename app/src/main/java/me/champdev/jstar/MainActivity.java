@@ -90,10 +90,10 @@ public final class MainActivity extends Activity {
         try {
             DynamicsProcessing.Config c = new DynamicsProcessing.Config.Builder(DynamicsProcessing.VARIANT_FAVOR_FREQUENCY_RESOLUTION,
                 2, true, 4, false, 0, false, 0, true).build();
-            float[][] bands = {{300, 0}, {1000, 1}, {4000, 3}, {20000, 1}};   // up to this Hz, dB
+            float[][] bands = {{300, 0}, {1000, 1.5f}, {4000, 4}, {20000, 1}};   // up to this Hz, dB
             for (int i = 0; i < bands.length; i++) c.setPreEqBandAllChannelsTo(i, new DynamicsProcessing.EqBand(true, bands[i][0], bands[i][1]));
-            // The limiter does the evening out: only it treats left and right as one. Quiet talk gains 8 dB, the loudest parts lose 4
-            c.setLimiterAllChannelsTo(new DynamicsProcessing.Limiter(true, true, 0, 5, 250, 2, -24, 8));
+            // The limiter does the evening out: only it treats left and right as one. Quiet talk gains 10 dB, the loudest parts lose 7
+            c.setLimiterAllChannelsTo(new DynamicsProcessing.Limiter(true, true, 0, 5, 250, 2.5f, -28, 10));
             DynamicsProcessing d = new DynamicsProcessing(0, 0, c);
             d.setEnabled(true);
             boost = d;
