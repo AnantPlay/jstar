@@ -1,0 +1,37 @@
+# Publishes releases as GitHub's bot: copies each one (draft or public) with its files, then removes the original.
+# The APKs are signed before they get here, on the maintainer's computer. release.sh starts this.
+name: Publish
+on:
+  workflow_dispatch:
+    inputs:
+      tags: { description: "Tags, oldest first: v1.5 v1.6", required: true }
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAGS: ${{ inputs.tags }}
+      R: repos/${{ github.repository }}/releases
+    steps:
+      - run: |
+          set -euo pipefail
+          for t in $TAGS; do
+            [[ $t =~ ^v[0-9]+(\.[0-9]+)*$ ]]
+            gh api "$R?per_page=100" | jq --arg t "$t" '[.[] | select(.tag_name == $t)] | if length == 1 then .[0] else error("not exactly one release") end' > old.json
+            rm -rf files; mkdir files
+            jq -r '.assets[] | "\(.id) \(.name)"' old.json | while read -r id name; do
+              gh api -H 'Accept: application/octet-stream' "$R/assets/$id" > "files/$name"
+            done
+            (cd files; sha256sum -c -- *.sha256)
+            new=$(jq '{tag_name, name, body, draft: true}' old.json | gh api "$R" --input - --jq .id)
+            for f in files/*; do
+              curl -fsS -o /dev/null -H "Authorization: Bearer $GH_TOKEN" -H 'Content-Type: application/octet-stream' \
+                --data-binary "@$f" "https://uploads.github.com/$R/$new/assets?name=${f##*/}"
+            done
+            newest=$(gh api "repos/$GITHUB_REPOSITORY/tags?per_page=100" --jq '.[].name' | sort -V | tail -1)
+            [[ $t == "$newest" ]] && latest=true || latest=false
+            gh api -X DELETE "$R/$(jq .id old.json)"
+            gh api -X PATCH "$R/$new" -F draft=false -f make_latest=$latest --jq '"\(.tag_name) by \(.author.login), files: \(.assets | length)"'
+          done

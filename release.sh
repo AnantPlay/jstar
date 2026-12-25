@@ -20,4 +20,8 @@ $SIGNER verify --print-certs $OUT | grep -q 'CN=JStar' || die "The APK is not si
 cp $OUT $NAMED
 (cd ${OUT:h}; shasum -a 256 ${OUT:t} ${NAMED:t} | tee JStar.sha256)
 [[ $1 == --check ]] && { echo "Ready to release $T"; exit 0; }
-gh release create $T $OUT $NAMED app/build/JStar.sha256 --target $SHA --title "JStar $V" --notes "$NOTES"
+git tag $T $SHA; git push -q origin $T
+gh release create $T $OUT $NAMED app/build/JStar.sha256 --draft --verify-tag --title "JStar $V" --notes "$NOTES" >/dev/null
+gh workflow run publish.yml -f tags=$T   # makes it public, as GitHub's bot
+for i in {1..30}; do sleep 4; [[ $(gh release view $T --json isDraft --jq .isDraft 2>/dev/null) == false ]] && { gh release view $T --json url --jq .url; exit 0; }; done
+die "$T is still a draft. See: gh run list --workflow publish.yml"

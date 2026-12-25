@@ -68,6 +68,7 @@ GitHub builds every push to `main` without the key. The signed APK is made on th
 2. Test that version on a TV
 3. Run `./release.sh --check`, then `./release.sh`
 
-The script stops if the tree is not clean, GitHub's build has not passed, or the APK has the wrong key.
+The script uploads a draft, and the `Publish` workflow makes it public as GitHub's bot.
+It stops if the tree is not clean, GitHub's build has not passed, or the APK has the wrong key.
 
 By contributing you agree that your work is released under the [MIT License](LICENSE).
