@@ -10,7 +10,7 @@
 | OK | Open |
 | Left from the first card | Opens the side menu |
 | Back | Closes a pop-up, then opens the side menu, then goes back or leaves |
-| Home | Closes JStar completely |
+| Home | Leaves JStar paused. Open it again to go on where you were |
 
 **Watching**
 

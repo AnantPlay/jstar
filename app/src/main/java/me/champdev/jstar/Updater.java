@@ -17,12 +17,16 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 
-/** At launch: asks GitHub for the newest release and offers to install it. Android refuses an APK signed with another key. */
+/** When the app is opened, every 6 hours at most: asks GitHub for the newest release and offers to install it. Android refuses an APK signed with another key. */
 final class Updater {
-    static final String RELEASES = "https://github.com/champdev-me/jstar/releases/", ACTION = "me.champdev.jstar.INSTALLED";
+    static final String RELEASES = "https://github.com/AnantPlay/jstar/releases/", ACTION = "me.champdev.jstar.INSTALLED";
     static final long DAY = 24 * 60 * 60 * 1000L;
+    static long checked;
 
     static void check(MainActivity a) {
+        long now = System.currentTimeMillis();
+        if (a.away || Math.abs(now - checked) < DAY / 4) return;
+        checked = now;
         new Thread(() -> {
             try {
                 String mine = a.getPackageManager().getPackageInfo(a.getPackageName(), 0).versionName, v = latest();
@@ -36,11 +40,15 @@ final class Updater {
 
     /** The "latest" page forwards to .../tag/v1.3: its address is all we need. */
     static String latest() throws IOException {
-        HttpURLConnection c = open(RELEASES + "latest");
-        c.setInstanceFollowRedirects(false);
-        String to = c.getHeaderField("Location");
-        c.disconnect();
-        return to != null && to.matches(".*/tag/v\\d+(\\.\\d+)*") ? to.substring(to.lastIndexOf("/v") + 2) : null;
+        String at = RELEASES + "latest";
+        for (int i = 0; i < 3 && at != null; i++) {   // a moved repository answers with its new address first
+            HttpURLConnection c = open(at);
+            c.setInstanceFollowRedirects(false);
+            at = c.getHeaderField("Location");
+            c.disconnect();
+            if (at != null && at.matches(".*/tag/v\\d+(\\.\\d+)*")) return at.substring(at.lastIndexOf("/v") + 2);
+        }
+        return null;
     }
 
     static boolean newer(String a, String b) {
@@ -61,7 +69,7 @@ final class Updater {
     }
 
     static void ask(MainActivity a, String v, String mine) {
-        if (a.isFinishing() || a.player) return;
+        if (a.isFinishing() || a.player || a.away) { checked = 0; return; }   // ask next time
         AlertDialog d = new AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
             .setTitle("JStar " + v + " is available").setMessage("You have " + mine + ". Your login stays.")
             .setPositiveButton("Download and install", (x, w) -> new Thread(() -> install(a.getApplicationContext(), v)).start())

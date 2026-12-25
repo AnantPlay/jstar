@@ -38,6 +38,7 @@ public final class MainActivity extends Activity {
     View full;
     WebChromeClient.CustomViewCallback fullDone;
     long diedAt;
+    boolean away;                // another app or screen covers this one
     boolean player;              // the open page is the player, alone in its own process
     String last = HOME, from = HOME, next;
     Object boost;                // DynamicsProcessing; plain Object because Android 5 to 8 do not have the class
@@ -48,7 +49,6 @@ public final class MainActivity extends Activity {
         root = new FrameLayout(this);
         setContentView(root);
         open(HOME);
-        root.postDelayed(() -> Updater.check(this), 3000);   // after the home page's own rush
     }
 
     static boolean hotstar(Uri u) {
@@ -79,7 +79,8 @@ public final class MainActivity extends Activity {
     void openNext() {
         String url = next;
         next = null;
-        if (url != null && !isFinishing()) open(url);
+        if (url == null || isFinishing()) return;
+        if (away) last = url; else open(url);   // onStart opens it
     }
 
     /**
@@ -155,6 +156,7 @@ public final class MainActivity extends Activity {
             @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
                 if (v != web) { v.destroy(); openNext(); return true; }   // ended by swap()
                 String at = v.getUrl();
+                if (away) { close(); if (at != null) last = at; return true; }   // Android needed the memory: onStart opens it again
                 boolean again = android.os.SystemClock.uptimeMillis() - diedAt < 15000;
                 diedAt = android.os.SystemClock.uptimeMillis();
                 close();
@@ -255,12 +257,23 @@ public final class MainActivity extends Activity {
         return true;
     }
 
-    /** Leaving the app closes it: no player or page stays in the TV's memory. Login cookies are saved first. */
+    /** Leaving the app pauses it: nothing plays on, and Android may take the page's memory when another app needs it. */
     @Override protected void onStop() {
         super.onStop();
+        away = true;
         boost(false);
         CookieManager.getInstance().flush();
-        if (!isChangingConfigurations()) finishAndRemoveTask();
+        if (web == null) return;
+        web.evaluateJavascript("document.querySelectorAll('video,audio').forEach(v => v.pause())", null);
+        web.onPause();
+    }
+
+    @Override protected void onStart() {
+        super.onStart();
+        away = false;
+        if (web != null) { web.onResume(); boost(player); }
+        else if (next == null) open(last);
+        root.postDelayed(() -> Updater.check(this), 3000);   // after the page's own rush
     }
 
     @Override protected void onDestroy() { close(); super.onDestroy(); }

@@ -19,7 +19,7 @@ The official app struggles on small TVs. This is what we ran into, and what JSta
 | **Dolby 5.1 stopped about every second** on our TCL | Uses stereo sound, so it never touches the TV's Dolby output |
 | **Trailers play by themselves** while you browse | Nothing plays until you open a title |
 | **"Who is watching?"** again and again | Picks your last profile for you |
-| **Stays in memory** after you leave | Closes completely |
+| **Stays in memory** after you leave | Pauses, and Android can take its memory back. Back on the home page closes it |
 
 Others report the same kind of trouble: [quiet voices under loud music](https://dreamdth.com/community/threads/voice-dialouge-audio-problem-in-ott-apps.125908) in Hotstar and other apps, [5.1 sound missing on some TVs](https://techenclave.com/t/257863), and [ads, long loading and buffering](https://www.m9.news/what-to-watch-on-ott/jiohotstar-complaints-poor-service-ads-buffering/amp/).
 
@@ -72,7 +72,7 @@ You need Android TV 5.0 or newer. JStar uses the TV's own WebView, so update **A
 2. Enter the code **`7154947`**, which always gives the newest version. Or type the address:
 
    ```
-   https://github.com/champdev-me/jstar/releases/latest/download/JStar.apk
+   https://github.com/AnantPlay/jstar/releases/latest/download/JStar.apk
    ```
 3. Choose Install
 

@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.6
+
+JStar stays open when you leave it, and has a new home on GitHub.
+
+**Changed**
+- **No longer closes in the background.** Leaving JStar pauses it. Open it again and the film is where you left it. Nothing plays on while you are away
+- **Gives memory back when the TV needs it.** Android may drop the paused page, and JStar then opens the same page again
+- **New address:** github.com/AnantPlay/jstar. Old links and the Downloader code still work
+
+**Fixed**
+- **Closed itself during an update.** Android's update and settings screens made JStar quit. It now stays open behind them until the update is installed
+
+**Update by hand this once:** 1.5 and older cannot see this version, because of the new address. Use Downloader code `7154947`. Your login stays, and later versions show the popup again.
+
 ## 1.5
 
 A small release that makes JStar easier to open after installing.
