@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.7
+
+JStar now works on phones too, and has a new icon.
+
+**New**
+- **Phone layout.** Hotstar's site for phones only says "Download the App", so JStar fits the full site to the screen: menu at the bottom, bigger posters, rows that follow your finger. Your login and profiles work the same
+- **Player by touch.** Films open sideways and full screen. The first tap only shows the buttons, and the Quality and Audio lists open with a tap
+- **Icon in your phone's shape:** round, square or whatever your launcher uses, on Android 8 and newer
+
+**Known problems**
+- Phones were tested on an emulator with Android 16, not yet on a real one
+- Opened before the internet is ready, JStar can stay on a black error page. Close it and open it again
+- At the very end of Home on a phone, grey loading boxes can stay until you scroll up a little
+
+**On a TV** nothing changes in this version.
+
+**Update:** JStar 1.6 shows a popup when you open it. From 1.5 or older, use Downloader code `9222074`. Your login stays.
+
 ## 1.6
 
 JStar stays open when you leave it, and has a new home on GitHub.

@@ -36,7 +36,9 @@ On macOS or Linux with zsh, `app/build.sh release <adb-serial>` also installs an
 | `app/src/main/java/.../Ads.java` | Blocked hosts |
 | `app/src/main/assets/page.js` | Lighter pages, no autoplay, Skip buttons |
 | `app/src/main/assets/nav.js` | Remote control: the highlight and where it goes |
-| `art/logo.swift` | Draws the banner and icon |
+| `app/src/main/assets/touch.js` | Phones, instead of `nav.js`: the layout for small screens and the player by touch |
+| `app/src/main/res/drawable-anydpi-v26/` | The icon a phone cuts to its own shape |
+| `art/logo.swift` | Draws the banner, the icon for older Android, and round and square logos |
 | `profile/` | Memory and remote test tools |
 
 ## Test on a TV

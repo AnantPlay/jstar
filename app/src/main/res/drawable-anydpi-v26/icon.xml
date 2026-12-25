@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The launcher cuts this round, square or any other shape. Android 7 and older use icon.png -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/icon_back"/>
+    <foreground android:drawable="@drawable/icon_star"/>
+    <monochrome android:drawable="@drawable/icon_star"/>
+</adaptive-icon>

@@ -47,6 +47,7 @@ public final class MainActivity extends Activity {
         super.onCreate(state);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         root = new FrameLayout(this);
+        if (phone()) root.setFitsSystemWindows(true);   // above the gesture bar
         setContentView(root);
         open(HOME);
     }
@@ -109,6 +110,10 @@ public final class MainActivity extends Activity {
         boost(player);
         // The film has a layer of its own; the page over it is only buttons and can do with 16-bit color (7 MB less)
         getWindow().setFormat(player ? android.graphics.PixelFormat.RGB_565 : android.graphics.PixelFormat.OPAQUE);
+        if (phone()) {
+            setRequestedOrientation(player ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE : android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+            root.setSystemUiVisibility(player ? View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_FULLSCREEN : 0);
+        }
         last = url;
         web = new WebView(this);
         web.setBackgroundColor(0xFF000000);
@@ -122,9 +127,9 @@ public final class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setAllowFileAccess(false);
         s.setMediaPlaybackRequiresUserGesture(false);   // page.js decides what may play
-        // Hotstar's phone site has no player, only "Download the App". Ask for the desktop site.
+        // Hotstar's phone site only says "Download the App", even after login. Phones get the desktop site too, touch.js fits it
         chrome(s);
-        String js = asset("page.js") + asset("nav.js");
+        String js = asset("page.js") + asset(phone() ? "touch.js" : "nav.js");
         boolean early = WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT);
         if (early) WebViewCompat.addDocumentStartJavaScript(web, js, Collections.singleton("https://www.hotstar.com"));
 
@@ -189,6 +194,11 @@ public final class MainActivity extends Activity {
         // Once the movie runs, have Chromium drop what only loading it needed (about 10 MB)
         WebView mine = web;
         if (player) root.postDelayed(() -> { if (web == mine) getApplication().onTrimMemory(TRIM_MEMORY_RUNNING_CRITICAL); }, 12000);
+    }
+
+    boolean phone() {
+        android.content.res.Configuration c = getResources().getConfiguration();
+        return c.smallestScreenWidthDp < 600 && (c.uiMode & android.content.res.Configuration.UI_MODE_TYPE_MASK) != android.content.res.Configuration.UI_MODE_TYPE_TELEVISION;
     }
 
     /** Names itself desktop Chrome in the user agent and client hints. WebView still sends the app's name as X-Requested-With. */

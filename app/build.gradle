@@ -2,7 +2,8 @@ plugins { id 'com.android.application' }
 android {
     namespace 'me.champdev.jstar'
     compileSdk 35
-    defaultConfig { applicationId 'me.champdev.jstar'; minSdk 21; targetSdk 35; versionCode 9; versionName '1.6' }
+    defaultConfig { applicationId 'me.champdev.jstar'; minSdk 21; targetSdk 35; versionCode 10; versionName '1.7'
+        vectorDrawables.generatedDensities = [] }   // no PNG copies of the icon, 55 KB
     // Key and password live beside this folder and stay out of git. Lose them and updates need an uninstall.
     // Without them (a fresh clone) both builds are signed with Android's debug key.
     def key = file('../jstar-release.jks'), pass = file('../jstar-release.pass')

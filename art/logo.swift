@@ -1,8 +1,9 @@
-// swift logo.swift <res folder>   draws the TV banner and the app icon
+// swift logo.swift <res folder>   draws the TV banner, the app icon and art/icon-round.png, icon-square.png
 import AppKit
-func png(_ w: Int, _ h: Int, _ path: String, _ draw: () -> Void) {
+func png(_ w: Int, _ h: Int, _ path: String, corner: CGFloat = 0, _ draw: () -> Void) {
     let r = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: w, pixelsHigh: h, bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
     NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: r)
+    NSBezierPath(roundedRect: NSRect(x: 0, y: 0, width: w, height: h), xRadius: corner, yRadius: corner).addClip()
     func c(_ v: Int) -> NSColor { NSColor(deviceRed: CGFloat(v >> 16) / 255, green: CGFloat(v >> 8 & 255) / 255, blue: CGFloat(v & 255) / 255, alpha: 1) }
     NSGradient(colors: [c(0x0A9BFF), c(0x5B2BE8), c(0xB01FC4), c(0xFF1266)])!.draw(in: NSRect(x: 0, y: 0, width: w, height: h), angle: -35)
     draw(); NSGraphicsContext.current!.flushGraphics()
@@ -25,3 +26,7 @@ png(640, 360, res + "/drawable-xhdpi/banner.png") {
     text("unofficial Hotstar player", "AvenirNext-DemiBold", 28, 248, 84, 0.9)
 }
 png(192, 192, res + "/drawable-xxxhdpi/icon.png") { star(96, 96, 0.225) }
+let art = URL(fileURLWithPath: #filePath).deletingLastPathComponent().path
+for (name, corner) in [("round", 256), ("square", 112)] as [(String, CGFloat)] {
+    png(512, 512, art + "/icon-\(name).png", corner: corner) { star(234, 219, 0.51) }
+}

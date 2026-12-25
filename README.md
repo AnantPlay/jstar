@@ -2,9 +2,9 @@
 
 # JStar
 
-A light, unofficial Hotstar player for Android TV. Made for TVs with little memory, where the official app can close when a film starts.
+A light, unofficial Hotstar player for Android TV and phones. Made for TVs with little memory, where the official app can close when a film starts.
 
-JStar shows Hotstar's own website in a WebView and makes it work with a TV remote. The APK is about 230 KB.
+JStar shows Hotstar's own website in a WebView and makes it work with a TV remote, or with touch on a phone. The APK is about 240 KB.
 
 > Not connected to JioHotstar. Paid titles need your own subscription. Read the [disclaimer](DISCLAIMER.md) first.
 
@@ -53,18 +53,19 @@ You have a strong TV and want Dolby 5.1, Atmos or 4K. JStar gets stereo sound, a
 
 **Browsing**
 - **Made for a remote:** rows, pop-ups, side menu, profiles and player, no mouse pointer
+- **Fits phones too:** menu at the bottom, rows that follow your finger, films sideways and full screen. Tested on an emulator so far
 - **Remembers your profile** and chooses it at launch
 - **Quiet and quick:** no trailers in the background, few animations, smaller pictures
 - **Fewer ads:** known ad and tracker hosts are blocked. Ads built into the stream still play
 
 **Small**
-- About 230 KB, Android 5.0 and newer
+- About 240 KB, Android 5.0 and newer
 - **Tells you about updates** and installs them after you confirm
 - No account of its own, no server, nothing collected. At launch it asks GitHub for the newest version
 
 ## Install
 
-You need Android TV 5.0 or newer. JStar uses the TV's own WebView, so update **Android System WebView** in the Play Store first.
+You need a TV or phone with Android 5.0 or newer. JStar uses the device's own WebView, so update **Android System WebView** in the Play Store first.
 
 **On the TV, with the Downloader app**
 
@@ -88,6 +89,7 @@ The [user guide](docs/GUIDE.md) covers the remote, login and common problems.
 | Login and paid titles | Work (Android 14) |
 | Dialogue boost | Works (Android 14), tuned by ear on one TV |
 | Quality, audio and subtitle pickers, profiles | Work (Android 14) |
+| Phones | Work on an emulator (Android 16), not tried on a real one yet |
 | Skip buttons | Not tested yet |
 | Android 5 to 13 | Should install, not tested. Hotstar's site may refuse an old WebView |
 
