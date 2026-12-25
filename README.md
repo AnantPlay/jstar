@@ -69,7 +69,7 @@ You need Android TV 5.0 or newer. JStar uses the TV's own WebView, so update **A
 **On the TV, with the Downloader app**
 
 1. Install **Downloader** by AFTVnews from the Play Store and allow it to install unknown apps
-2. Enter the code **`7154947`**, which always gives the newest version. Or type the address:
+2. Enter the code **`9222074`**, which always gives the newest version. Or type the address:
 
    ```
    https://github.com/AnantPlay/jstar/releases/latest/download/JStar.apk

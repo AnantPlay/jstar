@@ -7,12 +7,12 @@ JStar stays open when you leave it, and has a new home on GitHub.
 **Changed**
 - **No longer closes in the background.** Leaving JStar pauses it. Open it again and the film is where you left it. Nothing plays on while you are away
 - **Gives memory back when the TV needs it.** Android may drop the paused page, and JStar then opens the same page again
-- **New address:** github.com/AnantPlay/jstar. Old links and the Downloader code still work
+- **New address:** github.com/AnantPlay/jstar. Old links still work, and the new Downloader code is `9222074`
 
 **Fixed**
 - **Closed itself during an update.** Android's update and settings screens made JStar quit. It now stays open behind them until the update is installed
 
-**Update by hand this once:** 1.5 and older cannot see this version, because of the new address. Use Downloader code `7154947`. Your login stays, and later versions show the popup again.
+**Update by hand this once:** 1.5 and older cannot see this version, because of the new address. Use Downloader code `9222074`. Your login stays, and later versions show the popup again.
 
 ## 1.5
 
@@ -25,7 +25,7 @@ A small release that makes JStar easier to open after installing.
 **Checked**
 - Plays a film on the 2 GB Sony where the official app closed, the TV JStar was started for
 
-**Update:** on 1.3 or 1.4, open JStar and choose **Download and install**. If you cannot find JStar on your device, use Downloader code `7154947`. Your login stays.
+**Update:** this version cannot see newer ones, as JStar has moved. Install the newest by hand with Downloader code `9222074`. Your login stays.
 
 ## 1.4
 
@@ -35,7 +35,7 @@ A fix release. If the arrows on your remote did nothing while a film was open, t
 - **Arrows dead in the player.** Many TV remotes also register as a joystick, and the browser engine kept their arrows for games. OK worked, arrows did not. Seen on a TCL remote
 - **Player buttons left too soon.** They went away after 3 seconds, and the next arrow press skipped the film instead of moving to Quality. They now stay about 8 seconds after each press
 
-**Update:** on 1.3, open JStar and choose **Download and install**. On 1.2, use Downloader code `7154947`. Your login stays.
+**Update:** this version cannot see newer ones, as JStar has moved. Install the newest by hand with Downloader code `9222074`. Your login stays.
 
 ## 1.3
 
@@ -45,7 +45,7 @@ Clearer voices, working player menus, and updates from inside the app.
 - **Dialogue boost**, always on in the player: quiet parts about 9 dB louder, loud parts about 5 dB, voices lifted a little more. Needs Android 9 or newer
 - **Update popup:** JStar tells you about a new version and installs it after you confirm
 - **Remembers your profile** and picks it when "Who is watching?" appears at launch
-- **Downloader code `7154947`** always gives the newest version
+- **Downloader code `9222074`** always gives the newest version
 
 **Fixed**
 - Quality, audio language and subtitles can be chosen with the remote
@@ -66,4 +66,4 @@ The first public release: Hotstar's website as a light Android TV app of about 2
 - **Closes when you leave**, so nothing stays in memory
 - Android 5.0 and newer
 
-**No update popup yet:** install the next version by hand or with Downloader code `7154947`.
+**No update popup yet:** install the next version by hand or with Downloader code `9222074`.
