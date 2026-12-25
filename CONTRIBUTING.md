@@ -64,7 +64,7 @@ The page gets a new process when the player opens, so run `adb forward` again af
 
 GitHub builds every push to `main` without the key. The signed APK is made on the maintainer's computer, so the key never leaves it.
 
-1. Raise `versionCode` and `versionName` in `app/build.gradle`, commit and push
+1. Raise `versionCode` and `versionName` in `app/build.gradle`, add a section for it to `CHANGELOG.md`, commit and push
 2. Test that version on a TV
 3. Run `./release.sh --check`, then `./release.sh`
 

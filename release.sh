@@ -4,6 +4,7 @@ set -e; cd ${0:A:h}
 die() { echo "$1"; exit 1; }
 V=$(sed -n "s/.*versionName '\([^']*\)'.*/\1/p" app/build.gradle); T=v$V; OUT=app/build/JStar.apk; NAMED=app/build/JStar-$V.apk   # same file twice: releases/latest/download/JStar.apk must keep working
 [[ -n $V ]] || die "No versionName in app/build.gradle"
+NOTES=$(awk -v h="## $V" '$0==h{f=1;next} /^## /{f=0} f' CHANGELOG.md); [[ -n ${NOTES//[[:space:]]/} ]] || die "Write a \"## $V\" section in CHANGELOG.md first"
 [[ -f jstar-release.jks && -f jstar-release.pass ]] || die "jstar-release.jks and jstar-release.pass must be in this folder"
 [[ -z $(git status --porcelain) ]] || die "Commit your changes first"
 git fetch -q --tags origin; SHA=$(git rev-parse HEAD)
@@ -19,4 +20,4 @@ $SIGNER verify --print-certs $OUT | grep -q 'CN=JStar' || die "The APK is not si
 cp $OUT $NAMED
 (cd ${OUT:h}; shasum -a 256 ${OUT:t} ${NAMED:t} | tee JStar.sha256)
 [[ $1 == --check ]] && { echo "Ready to release $T"; exit 0; }
-gh release create $T $OUT $NAMED app/build/JStar.sha256 --target $SHA --title "JStar $V" --generate-notes
+gh release create $T $OUT $NAMED app/build/JStar.sha256 --target $SHA --title "JStar $V" --notes "$NOTES"

@@ -35,7 +35,7 @@ One 2.4 GB TCL TV with Android 14 and a few readings, so expect other numbers on
 
 ### What we don't know yet
 
-- **The Sony crash:** low memory is our best explanation. We have no crash log, and JStar has not run on that TV yet.
+- **The Sony crash:** low memory is our best explanation, as we have no crash log. JStar plays a film on that TV, with about 450 MB still free in the first minutes. Longer viewing has not been measured.
 - **The Dolby stops:** the log shows the TV's sound output refusing data (`AudioTrack write failed: -6`), not a slow network. Normal audio was fine, and restarting the TV cleared it. We don't know the cause. An early test build of JStar's dialogue boost had run on that TV before, and we have not ruled it out.
 
 ### When the official app is the better choice
@@ -93,6 +93,7 @@ The [user guide](docs/GUIDE.md) covers the remote, login and common problems.
 
 ## More
 
+- [Changelog](CHANGELOG.md)
 - [User guide](docs/GUIDE.md)
 - [Contributing and building](CONTRIBUTING.md)
 - [Disclaimer](DISCLAIMER.md)
